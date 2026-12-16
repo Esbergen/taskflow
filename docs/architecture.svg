@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowEvt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#db2777"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">TaskFlow — Modular Frontend Architecture (React + Redux Toolkit + Context API)</text>
+  <text x="600" y="58" text-anchor="middle" font-size="13" fill="#475569">Dependency rule: app → features → shared. Features never import each other (enforced by oxlint). Cross-feature reactions go through the app layer.</text>
+
+  <!-- Browser frame -->
+  <rect x="20" y="76" width="860" height="724" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="36" y="100" font-size="13" font-weight="700" fill="#475569">BROWSER · Single Page Application (Vite + TypeScript)</text>
+
+  <!-- APP LAYER -->
+  <rect x="40" y="112" width="820" height="170" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="56" y="136" font-size="16" font-weight="700" fill="#3730a3">app/  — composition root</text>
+  <g font-size="12" fill="#1e1b4b">
+    <rect x="56" y="148" width="185" height="58" rx="8" fill="#fff" stroke="#a5b4fc"/>
+    <text x="68" y="170" font-weight="700">App.tsx · Providers</text>
+    <text x="68" y="190">Redux Provider, SettingsProvider</text>
+    <rect x="253" y="148" width="185" height="58" rx="8" fill="#fff" stroke="#a5b4fc"/>
+    <text x="265" y="170" font-weight="700">router.tsx · AppLayout</text>
+    <text x="265" y="190">routes, RequireAuth guard</text>
+    <rect x="450" y="148" width="185" height="58" rx="8" fill="#fff" stroke="#a5b4fc"/>
+    <text x="462" y="170" font-weight="700">store.ts</text>
+    <text x="462" y="190">configureStore, rootReducer</text>
+    <rect x="647" y="148" width="197" height="58" rx="8" fill="#fff" stroke="#a5b4fc"/>
+    <text x="659" y="170" font-weight="700">services.ts  (DI container)</text>
+    <text x="659" y="190">HttpClient + feature APIs</text>
+    <rect x="56" y="216" width="580" height="54" rx="8" fill="#fff" stroke="#db2777"/>
+    <text x="68" y="238" font-weight="700" fill="#9d174d">listeners.ts — listener middleware (mediator between features)</text>
+    <text x="68" y="257" fill="#9d174d">task created / status changed → dashboardInvalidated() + fetchNotifications()</text>
+    <rect x="647" y="216" width="197" height="54" rx="8" fill="#fff" stroke="#a5b4fc"/>
+    <text x="659" y="238" font-weight="700">thunk.extraArgument</text>
+    <text x="659" y="257">services injected into thunks</text>
+  </g>
+
+  <!-- FEATURES LAYER -->
+  <rect x="40" y="300" width="820" height="300" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="56" y="324" font-size="16" font-weight="700" fill="#166534">features/  — independent vertical slices (public API: index.ts)</text>
+
+  <g font-size="11.5" fill="#14532d">
+    <!-- feature cards -->
+    <rect x="56" y="336" width="152" height="250" rx="10" fill="#fff" stroke="#86efac"/>
+    <text x="132" y="358" text-anchor="middle" font-size="14" font-weight="700">auth</text>
+    <text x="66" y="382">pages: Login, Profile</text>
+    <text x="66" y="402">components: LoginForm,</text>
+    <text x="66" y="418">  ProfileForm</text>
+    <text x="66" y="438">guards: RequireAuth</text>
+    <text x="66" y="458">hooks: useAuth</text>
+    <text x="66" y="478">model: authSlice</text>
+    <text x="66" y="494">  login, restoreSession,</text>
+    <text x="66" y="510">  updateProfile, logout</text>
+    <text x="66" y="530">api: authApi</text>
+    <text x="66" y="566" fill="#64748b">Redux Toolkit</text>
+
+    <rect x="216" y="336" width="152" height="250" rx="10" fill="#fff" stroke="#86efac"/>
+    <text x="292" y="358" text-anchor="middle" font-size="14" font-weight="700">projects</text>
+    <text x="226" y="382">pages: Projects,</text>
+    <text x="226" y="398">  ProjectDetails</text>
+    <text x="226" y="418">components: ProjectCard,</text>
+    <text x="226" y="434">  TaskBoard, NewTaskForm</text>
+    <text x="226" y="454">hooks: useProjects,</text>
+    <text x="226" y="470">  useProjectTasks</text>
+    <text x="226" y="490">model: projectsSlice,</text>
+    <text x="226" y="506">  tasksSlice (optimistic)</text>
+    <text x="226" y="530">api: projectsApi</text>
+    <text x="226" y="566" fill="#64748b">Redux Toolkit</text>
+
+    <rect x="376" y="336" width="152" height="250" rx="10" fill="#fff" stroke="#86efac"/>
+    <text x="452" y="358" text-anchor="middle" font-size="14" font-weight="700">dashboard</text>
+    <text x="386" y="382">pages: Dashboard</text>
+    <text x="386" y="402">components: StatCards,</text>
+    <text x="386" y="418">  TasksByStatusChart,</text>
+    <text x="386" y="434">  ProjectProgressChart</text>
+    <text x="386" y="454">hooks: useDashboardStats</text>
+    <text x="386" y="474">model: dashboardSlice</text>
+    <text x="386" y="490">  (stale → refetch)</text>
+    <text x="386" y="530">api: dashboardApi</text>
+    <text x="386" y="566" fill="#64748b">Redux Toolkit · Recharts</text>
+
+    <rect x="536" y="336" width="152" height="250" rx="10" fill="#fff" stroke="#86efac"/>
+    <text x="612" y="358" text-anchor="middle" font-size="14" font-weight="700">notifications</text>
+    <text x="546" y="382">pages: Notifications</text>
+    <text x="546" y="402">containers:</text>
+    <text x="546" y="418">  NotificationBellContainer</text>
+    <text x="546" y="438">components: Bell, List</text>
+    <text x="546" y="458">hooks: useNotifications</text>
+    <text x="546" y="478">model: notificationsSlice</text>
+    <text x="546" y="494">  (optimistic mark-read)</text>
+    <text x="546" y="530">api: notificationsApi</text>
+    <text x="546" y="566" fill="#64748b">Redux Toolkit</text>
+
+    <rect x="696" y="336" width="148" height="250" rx="10" fill="#fff" stroke="#86efac"/>
+    <text x="770" y="358" text-anchor="middle" font-size="14" font-weight="700">settings</text>
+    <text x="706" y="382">pages: Settings</text>
+    <text x="706" y="402">components:</text>
+    <text x="706" y="418">  SettingsForm</text>
+    <text x="706" y="438">model: SettingsContext,</text>
+    <text x="706" y="454">  SettingsProvider,</text>
+    <text x="706" y="470">  useSettings</text>
+    <text x="706" y="490">theme, simulate API</text>
+    <text x="706" y="506">  errors (persisted)</text>
+    <text x="706" y="566" fill="#64748b">Context API</text>
+  </g>
+
+  <!-- SHARED LAYER -->
+  <rect x="40" y="618" width="820" height="168" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="56" y="642" font-size="16" font-weight="700" fill="#9a3412">shared/  — reusable, business-agnostic building blocks</text>
+  <g font-size="12" fill="#7c2d12">
+    <rect x="56" y="654" width="252" height="56" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="68" y="676" font-weight="700">ui/</text>
+    <text x="68" y="696">AsyncView, Spinner, ErrorState, PageHeader</text>
+    <rect x="318" y="654" width="252" height="56" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="330" y="676" font-weight="700">hooks/  (custom hooks)</text>
+    <text x="330" y="696">useDebounce, useLocalStorage</text>
+    <rect x="580" y="654" width="264" height="56" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="592" y="676" font-weight="700">api/</text>
+    <text x="592" y="696">HttpClient (fetch), ApiError, TokenStorage</text>
+    <rect x="56" y="718" width="384" height="56" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="68" y="740" font-weight="700">model/</text>
+    <text x="68" y="760">RequestStatus, FetchOptions, useAppDispatch</text>
+    <rect x="450" y="718" width="394" height="56" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="462" y="740" font-weight="700">config/ · lib/</text>
+    <text x="462" y="760">env (VITE_API_URL), storage keys, formatters</text>
+  </g>
+
+  <!-- layer arrows -->
+  <line x1="450" y1="282" x2="450" y2="298" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="450" y1="600" x2="450" y2="616" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="640" y="294" font-size="11" fill="#334155">app imports features via public API only</text>
+  <text x="462" y="612" font-size="11" fill="#334155">uses</text>
+
+  <!-- event arrows from projects to dashboard / notifications via listeners -->
+  <path d="M 292 336 C 292 300, 300 262, 330 262" fill="none" stroke="#db2777" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowEvt)"/>
+  <path d="M 520 270 C 560 290, 600 300, 612 334" fill="none" stroke="#db2777" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowEvt)"/>
+  <path d="M 420 270 C 440 290, 452 300, 452 334" fill="none" stroke="#db2777" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowEvt)"/>
+
+  <!-- BACKEND SIDE -->
+  <rect x="900" y="300" width="280" height="200" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="1040" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Mock REST API</text>
+  <text x="1040" y="346" text-anchor="middle" font-size="12" fill="#334155">Mock Service Worker (src/mocks)</text>
+  <g font-size="11.5" fill="#334155">
+    <text x="916" y="372">POST  /api/auth/login · GET /api/auth/me</text>
+    <text x="916" y="390">PATCH /api/users/me</text>
+    <text x="916" y="408">GET   /api/projects</text>
+    <text x="916" y="426">GET/POST /api/projects/:id/tasks</text>
+    <text x="916" y="444">PATCH /api/tasks/:id</text>
+    <text x="916" y="462">GET   /api/dashboard/stats</text>
+    <text x="916" y="480">GET/PATCH/POST /api/notifications…</text>
+  </g>
+  <rect x="900" y="560" width="280" height="96" rx="12" fill="#fff" stroke="#475569" stroke-dasharray="6 4"/>
+  <text x="1040" y="590" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Real backend (future)</text>
+  <text x="1040" y="612" text-anchor="middle" font-size="12" fill="#334155">e.g. Spring Boot, same contract</text>
+  <text x="1040" y="632" text-anchor="middle" font-size="12" fill="#334155">VITE_USE_MOCKS=false + VITE_API_URL</text>
+  <line x1="1040" y1="500" x2="1040" y2="556" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="1050" y="534" font-size="11" fill="#475569">swap without UI changes</text>
+
+  <!-- http arrow from shared/api to Mock API -->
+  <path d="M 844 682 C 880 682, 880 470, 898 470" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="893" y="640" font-size="10" fill="#334155" transform="rotate(-90 893 640)">HTTP (fetch) + Bearer token</text>
+
+  <!-- legend -->
+  <g font-size="12" fill="#334155">
+    <rect x="900" y="690" width="280" height="96" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="914" y="712" font-weight="700">Legend</text>
+    <line x1="914" y1="732" x2="954" y2="732" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="962" y="736">allowed dependency / call</text>
+    <line x1="914" y1="756" x2="954" y2="756" stroke="#db2777" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowEvt)"/>
+    <text x="962" y="760">Redux action → listener reaction</text>
+    <text x="914" y="779" fill="#64748b">Inside a feature: pages → hooks → model → api</text>
+  </g>
+
+  <!-- feature internal flow note -->
+  <g font-size="12" fill="#0f172a">
+    <rect x="900" y="96" width="280" height="186" rx="12" fill="#fefce8" stroke="#ca8a04"/>
+    <text x="914" y="120" font-weight="700">Data flow inside a feature</text>
+    <text x="914" y="144">1. Page (container) calls a facade hook</text>
+    <text x="914" y="164">2. Hook dispatches an async thunk</text>
+    <text x="914" y="184">3. Thunk uses injected API (DI)</text>
+    <text x="914" y="204">4. pending / fulfilled / rejected</text>
+    <text x="914" y="220">    → pure reducer updates state</text>
+    <text x="914" y="240">5. Memoized selectors → props</text>
+    <text x="914" y="260">6. Presentational components render</text>
+  </g>
+</svg>

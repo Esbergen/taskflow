@@ -1,0 +1,10 @@
+// Public API of the auth feature. Other parts of the app import ONLY from here.
+export { createAuthApi } from './api/authApi'
+export type { AuthApi } from './api/authApi'
+export { authReducer, loggedOut } from './model/authSlice'
+export type { AuthRootState, AuthServices, AuthState } from './model/authSlice'
+export type { Credentials, User } from './model/types'
+export { useAuth } from './hooks/useAuth'
+export { RequireAuth } from './guards/RequireAuth'
+export { LoginPage } from './pages/LoginPage'
+export { ProfilePage } from './pages/ProfilePage'

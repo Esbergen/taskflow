@@ -1,0 +1,10 @@
+// Public API of the projects feature.
+export { createProjectsApi } from './api/projectsApi'
+export type { ProjectsApi } from './api/projectsApi'
+export { projectsReducer } from './model/projectsSlice'
+export type { ProjectsRootState, ProjectsState } from './model/projectsSlice'
+export { changeTaskStatus, createTask, tasksReducer } from './model/tasksSlice'
+export type { TasksRootState, TasksState } from './model/tasksSlice'
+export type { NewTaskInput, Project, Task, TaskPriority, TaskStatus } from './model/types'
+export { ProjectsPage } from './pages/ProjectsPage'
+export { ProjectDetailsPage } from './pages/ProjectDetailsPage'
